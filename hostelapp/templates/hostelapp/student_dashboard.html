@@ -1,0 +1,247 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+
+<style>
+body{
+    background:#f1f5f9;
+    font-family: "Segoe UI", sans-serif;
+    margin:0;
+    padding:20px;
+}
+
+h2,h3{
+    color:#0f172a;
+    margin-bottom:12px;
+}
+
+.card{
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th,td{
+    border:1px solid #cbd5e1;
+    padding:12px;
+    text-align:left;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+}
+
+.badge-paid{
+    background:#22c55e;
+    color:white;
+    padding:5px 16px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.badge-pending{
+    background:#ef4444;
+    color:white;
+    padding:5px 16px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.logout{
+    float:right;
+    background:#ef4444;
+    color:white;
+    padding:8px 18px;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:700;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #cbd5e1;
+}
+
+button{
+    margin-top:12px;
+    background:#2563eb;
+    color:white;
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.empty{
+    text-align:center;
+    color:#64748b;
+    padding:15px;
+    font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+{% if messages %}
+  {% for message in messages %}
+    <div style="
+        background:#d4edda;
+        color:#155724;
+        padding:10px;
+        margin-bottom:15px;
+        border-radius:6px;">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+<a href="{% url 'student_logout' %}" class="logout">Logout</a>
+
+<h2>Welcome, {{ student.name }}</h2>
+
+<!-- ================= PROFILE ================= -->
+<div class="card">
+<h3>Profile</h3>
+
+<p><b>Roll No:</b> {{ student.roll_no }}</p>
+<p><b>Email:</b> {{ student.email }}</p>
+
+<p><b>Room:</b>
+    {% if student.room %}
+        {{ student.room.room_number }}
+    {% else %}
+        Not Assigned
+    {% endif %}
+</p>
+
+<p><b>Bed:</b>
+    {% if student.bed %}
+        {{ student.bed.bed_number }}
+    {% else %}
+        Not Assigned
+    {% endif %}
+</p>
+</div>
+
+<!-- ================= FEES ================= -->
+<div class="card">
+<h3>Fee Status</h3>
+
+<table>
+<thead>
+<tr>
+    <th>Month</th>
+    <th>Total</th>
+    <th>Paid</th>
+    <th>Pending</th>
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+{% if fees %}
+    {% for f in fees %}
+    <tr>
+        <td>{{ f.month }}</td>
+        <td>₹{{ f.total_fee }}</td>
+        <td>₹{{ f.amount }}</td>
+        <td>₹{{ f.pending_fee }}</td>
+        <td>
+            {% if f.status == "Paid" %}
+                <span class="badge-paid">Paid</span>
+            {% else %}
+                <span class="badge-pending">Pending</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+{% else %}
+    <tr>
+        <td colspan="5" class="empty">No fee records found</td>
+    </tr>
+{% endif %}
+</tbody>
+</table>
+</div>
+
+<!-- ================= NOTICES ================= -->
+<div class="card">
+<h3>Notices</h3>
+
+{% if notices %}
+    {% for n in notices %}
+        <p>
+            <b>{{ n.title }}</b><br>
+            {{ n.message }}
+        </p>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p class="empty">No notices available</p>
+{% endif %}
+</div>
+
+<!-- ================= COMPLAINTS ================= -->
+<div class="card">
+<h3>Add Complaint</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <select name="category" required>
+        <option value="">Select Category</option>
+        <option value="Room">Room</option>
+        <option value="Food">Food</option>
+        <option value="Electricity">Electricity</option>
+        <option value="Water">Water</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <textarea name="description" placeholder="Describe your issue" required></textarea>
+
+    <button type="submit">Submit Complaint</button>
+</form>
+
+<h3 style="margin-top:30px;">Your Complaints</h3>
+
+<table>
+<tr>
+    <th>Category</th>
+    <th>Status</th>
+    <th>Date</th>
+</tr>
+
+{% if complaints %}
+    {% for c in complaints %}
+    <tr>
+        <td>{{ c.category }}</td>
+        <td>{{ c.status }}</td>
+        <td>{{ c.created_at|date:"d M Y" }}</td>
+    </tr>
+    {% endfor %}
+{% else %}
+    <tr>
+        <td colspan="3" class="empty">No complaints submitted</td>
+    </tr>
+{% endif %}
+</table>
+</div>
+
+</body>
+</html>

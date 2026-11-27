@@ -1,0 +1,84 @@
+<style>
+form {
+    width: 400px;
+    background: #1e40af;
+    padding: 25px;
+    border-radius: 10px;
+    color: white;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0 15px;
+}
+button {
+    background: #22c55e;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    font-weight: bold;
+}
+.btn-edit {
+    background: #facc15;
+    padding: 5px 10px;
+    text-decoration: none;
+    color: black;
+    border-radius: 4px;
+}
+.btn-cancel {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    background-color: #ef4444; /* Red color for cancel */
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none; /* remove underline */
+    cursor: pointer;
+    margin-top: 10px; /* space from Update Fee button */
+    transition: background 0.3s;
+}
+
+.btn-cancel:hover {
+    background-color: #b91c1c; /* Darker red on hover */
+}
+
+
+</style>
+
+<h2>Edit Fee</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Student</label>
+    <select name="student" required>
+        {% for s in students %}
+            <option value="{{ s.id }}" {% if s.id == fee.student.id %}selected{% endif %}>
+                {{ s.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Month</label>
+    <input type="text" name="month" value="{{ fee.month }}" required>
+
+    <label>Total Fee</label>
+    <input type="number" name="total_fee" value="{{ fee.total_fee }}" required>
+
+    <label>Paid Amount</label>
+    <input type="number" name="amount" value="{{ fee.amount }}" required>
+
+    <label>Status</label>
+    <select name="status">
+        <option value="Pending" {% if fee.status == "Pending" %}selected{% endif %}>Pending</option>
+        <option value="Paid" {% if fee.status == "Paid" %}selected{% endif %}>Paid</option>
+    </select>
+
+    <button type="submit">Update Fee</button>
+    <br>
+    <a href="{% url 'fee_management' %}" class="btn-cancel">Cancel</a>
+
+</form>

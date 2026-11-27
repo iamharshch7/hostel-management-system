@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'admin.css' %}">
+    <style>
+/* =======================
+   DJANGO MESSAGES STYLING
+======================= */
+
+.messages-container {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.alert {
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 300px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    animation: slideIn 0.4s ease;
+}
+
+/* MESSAGE TYPES */
+.alert.success {
+    background: #22c55e;
+    color: #ffffff;
+}
+
+.alert.error {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.alert.warning {
+    background: #f59e0b;
+    color: #ffffff;
+}
+
+.alert.info {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+/* ANIMATION */
+@keyframes slideIn {
+    from {
+        transform: translateX(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ================= TOP NAV ================= -->
+<header class="top-nav">
+    <h2>Admin Dashboard</h2>
+    <div class="user-info">
+        👤 {{ request.user.username }}
+        <a class="logout" href="{% url 'logout' %}"> Logout</a>
+    </div>
+</header>
+
+<!-- ================= LAYOUT ================= -->
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h3>Management</h3>
+
+        <nav>
+            <a href="{% url 'admin_dashboard' %}">📊 Dashboard</a>
+            <a href="{% url 'student_list' %}">🎓 Student Management</a>
+            <a href="{% url 'room_management' %}">🏠 Room Management</a>
+            <a href="{% url 'fee_management' %}">💰 Fee Management</a>
+            <a href="{% url 'notice_management' %}">📢 Notice Board</a>
+            <a href="{% url 'admin_complaints' %}">🛠 Manage Complaints</a>
+
+        </nav>
+
+        
+    </aside>
+
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %} 
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</div>
+
+</body>
+
+
+</html>
+
+<script>
+setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(el => el.remove());
+}, 4000);
+</script>
+

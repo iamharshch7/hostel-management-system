@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Create Booking{% endblock %}
+{% block content %}
+<h1>Create Booking</h1>
+<form method="post">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="form-row">
+      <label>{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+      {% for error in field.errors %}<div style="color:#c0392b">{{ error }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  <button class="button" type="submit">Create</button>
+</form>
+{% endblock %}

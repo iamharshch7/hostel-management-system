@@ -1,0 +1,92 @@
+{% extends "hostelapp/admin_base.html" %}
+{% block content %}
+
+<style>
+.notice-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    margin-bottom: 25px;
+}
+
+.notice-card h3 {
+    margin-bottom: 15px;
+}
+
+.notice-list {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.notice-item {
+    background: white;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 6px solid #2563eb;
+}
+
+.notice-item small {
+    color: #64748b;
+}
+</style>
+
+<h2>📢 Notice Board</h2>
+
+<div class="notice-card">
+    <h3>Add New Notice</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Notice title" required style="
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid #2563eb;
+            margin-bottom: 16px;
+        ">
+        <br><br>
+        <textarea name="message" rows="4" placeholder="Notice message" required style="
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid #2563eb;
+            resize: vertical;
+            min-height: 160px;
+            margin-bottom: 18px;
+        "></textarea>
+        <br><br>
+        <button class="btn-primary" style="
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        ">Post Notice</button>
+    </form>
+</div>
+
+<div class="notice-list">
+    {% for n in notices %}
+    <div class="notice-item">
+        <h4>{{ n.title }}</h4>
+        <p>{{ n.message }}</p>
+        <small>Posted on {{ n.created_at|date:"d M Y" }}</small>
+        <br><br>
+
+        <a href="{% url 'edit_notice' n.id %}">✏ Edit</a> |
+        <a href="{% url 'delete_notice' n.id %}" style="color:red;">🗑 Delete</a>
+    </div>
+    {% empty %}
+        <p>No notices posted yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

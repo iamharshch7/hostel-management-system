@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ hostel.name }}{% endblock %}
+{% block content %}
+<h1>{{ hostel.name }}</h1>
+<p><strong>Address:</strong> {{ hostel.address }}</p>
+<p><strong>Warden:</strong> {{ hostel.warden_name }}</p>
+<p><strong>Contact:</strong> {{ hostel.phone }} | {{ hostel.email }}</p>
+<h3>Rooms</h3>
+{% if hostel.rooms.all %}
+  <ul>
+  {% for room in hostel.rooms.all %}
+    <li>{{ room.room_number }} — {{ room.room_type }} — {{ room.status }}</li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No rooms yet.</p>
+{% endif %}
+{% endblock %}

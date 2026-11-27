@@ -1,0 +1,39 @@
+{% extends "hostelapp/admin_base.html" %}
+
+{% block content %}
+<style>
+.box {
+    max-width: 450px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+.btn-danger {
+    background: #dc2626;
+    color: #fff;
+}
+.btn-cancel {
+    background: #6b7280;
+    color: #fff;
+}
+</style>
+
+<div class="box">
+    <h2>Delete Fee</h2>
+    <p>Are you sure you want to delete fee <b>{{ fee.room_number }}</b>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'fee_management' %}" class="btn btn-cancel">Cancel</a>
+    </form>
+</div>
+{% endblock %}

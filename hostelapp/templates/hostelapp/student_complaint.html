@@ -1,0 +1,24 @@
+<h2>My Complaints</h2>
+
+{% if complaints %}
+
+    <table border="1">
+        <tr>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c.category }}</td>
+            <td>{{ c.description }}</td>
+            <td>{{ c.status }}</td>
+            <td>{{ c.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No complaint submitted</p>
+{% endif %}

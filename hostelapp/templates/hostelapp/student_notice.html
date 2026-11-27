@@ -1,0 +1,18 @@
+{% extends "hostelapp/student_dashboard.html" %}
+{% block content %}
+
+<h2>📢 Hostel Notices</h2>
+
+{% for n in notices %}
+<div style="background:white; padding:18px; border-radius:12px;
+            margin-bottom:15px; box-shadow:0 8px 20px rgba(0,0,0,0.15);
+            border-left:6px solid #16a34a;">
+    <h4>{{ n.title }}</h4>
+    <p>{{ n.message }}</p>
+    <small>{{ n.created_at|date:"d M Y" }}</small>
+</div>
+{% empty %}
+<p>No notices available.</p>
+{% endfor %}
+
+{% endblock %}

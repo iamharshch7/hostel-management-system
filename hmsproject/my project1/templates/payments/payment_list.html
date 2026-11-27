@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+<h1>Payments</h1>
+<p><a class="button" href="/payments/create/">Record Payment</a></p>
+{% if payments %}
+<table class="table">
+  <thead><tr><th>Receipt</th><th>Booking</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for p in payments %}
+    <tr>
+      <td>{{ p.receipt_number }}</td>
+      <td>{{ p.booking }}</td>
+      <td>{{ p.amount }}</td>
+      <td>{{ p.payment_date }}</td>
+      <td>{{ p.status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p>No payments recorded.</p>
+{% endif %}
+{% endblock %}

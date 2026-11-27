@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Hostel Management System | Hostels</title>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Hostels</h2>
+        <a href="{% url 'add_hostel_form' %}" class="btn btn-primary">
+            + Add Hostel
+        </a>
+    </div>
+
+    <div class="row">
+        {% if hostels %}
+            {% for hostel in hostels %}
+                <div class="col-md-4">
+                    <div class="card mb-4 shadow-sm">
+
+                        <div class="card-header d-flex justify-content-between align-items-center
+                            {% if hostel.status == 'active' %} bg-success {% else %} bg-secondary {% endif %}
+                            text-white">
+
+                            <strong>{{ hostel.name }}</strong>
+
+                            <form method="post"
+                                  action="{% url 'update_hostel_status' hostel.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-light btn-sm">
+                                    {% if hostel.status == 'active' %}
+                                        Make Inactive
+                                    {% else %}
+                                        Make Active
+                                    {% endif %}
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="card-body">
+                            <p><strong>Branch:</strong> {{ hostel.branch }}</p>
+                            <p><strong>Organisation:</strong> {{ hostel.organisation }}</p>
+                            <p><strong>Total Floors:</strong> {{ hostel.total_floors }}</p>
+
+                            <span class="badge 
+                                {% if hostel.status == 'active' %}
+                                    bg-success
+                                {% else %}
+                                    bg-danger
+                                {% endif %}
+                            ">
+                                {{ hostel.status|title }}
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center">
+                <p>No hostels found.</p>
+                <a href="{% url 'add_hostel_form' %}" class="btn btn-primary">
+                    Add First Hostel
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

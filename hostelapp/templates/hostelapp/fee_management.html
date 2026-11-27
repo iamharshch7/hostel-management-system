@@ -1,0 +1,217 @@
+{% extends "hostelapp/admin_base.html" %}
+{% block content %}
+
+<style>
+body {
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+h2, h3 {
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* ===== FORM CARD ===== */
+.form-card {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    padding: 28px;
+    width: 440px;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+    color: white;
+    margin-bottom: 40px;
+}
+
+.form-card label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+}
+
+.form-card button {
+    margin-top: 22px;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+    background: white;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.15);
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 3px solid #1e40af;
+}
+
+.styled-table thead {
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+}
+
+.styled-table th {
+    color: white;
+    padding: 14px;
+    border: 2px solid #1e3a8a;
+}
+
+.styled-table td {
+    padding: 12px;
+    border: 2px solid #1e40af;
+    font-weight: 600;
+}
+
+.styled-table tr:nth-child(even) {
+    background: #eef2ff;
+}
+
+.styled-table tr:hover {
+    background: #e0e7ff;
+}
+
+/* ===== STATUS ===== */
+.status-paid {
+    background: #16a34a;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+.status-pending {
+    background: #dc2626;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+/* ===== BUTTONS ===== */
+.action-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.pay-btn { background: #2563eb; }
+.edit-btn { background: #22c55e; }
+.delete-btn { background: #ef4444; }
+</style>
+
+<h2>Fee Management</h2>
+
+<div class="form-card">
+<form method="post">
+    {% csrf_token %}
+
+    <label>Student</label>
+    <select name="student" required>
+        <option value="">-- Select Student --</option>
+        {% for s in students %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Month</label>
+    <input type="text" name="month" placeholder="Jan 2026" required>
+
+    <label>Total Fee</label>
+    <input type="number" name="total_fee" required>
+
+    <label>Paid Amount</label>
+    <input type="number" name="amount" required>
+
+    
+
+    <button>Add Fee</button>
+</form>
+</div>
+
+<a href="{% url 'export_fee_excel' %}"
+   style="padding:10px 16px; background:#16a34a; color:white;
+          border-radius:8px; font-weight:700; text-decoration:none;">
+    📊 Export Excel
+</a>
+<br><br>
+
+<h3>Fee Records</h3>
+
+<div class="table-wrapper">
+<table class="styled-table">
+<thead>
+<tr>
+    <th>Student</th>
+    <th>Month</th>
+    <th>Total</th>
+    <th>Paid</th>
+    <th>Pending</th>
+    <th>Status</th>
+    <th>Paid On</th>
+    <th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+{% for fee in fees %}
+<tr>
+    <td>{{ fee.student.name }}</td>
+    <td>{{ fee.month }}</td>
+    <td>₹{{ fee.total_fee }}</td>
+    <td>₹{{ fee.amount }}</td>
+    <td>₹{{ fee.pending_fee }}</td>
+
+    <td>
+        {% if fee.status == "Paid" %}
+            <span class="status-paid">Paid</span>
+        {% else %}
+            <span class="status-pending">Pending</span>
+        {% endif %}
+    </td>
+
+    <td>{{ fee.paid_on|default:"—" }}</td>
+
+    <td>
+        {% if fee.pending_fee > 0 %}
+            <a href="{% url 'pay_remaining_fee' fee.id %}" class="action-btn pay-btn">
+            Pay ₹{{ fee.pending_fee }}
+            </a>
+        {% else %}
+            <span class="status-paid">Locked</span>
+        {% endif %}
+
+        <a href="{% url 'delete_fee' fee.id %}" class="action-btn delete-btn">Delete</a>
+
+        
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="8" style="text-align:center;">No records</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+{% endblock %}

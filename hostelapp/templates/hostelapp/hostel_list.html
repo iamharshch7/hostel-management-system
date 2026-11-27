@@ -1,0 +1,54 @@
+{% extends "hostelapp/base.html" %}
+
+{% block content %}
+<h2>Hostels</h2>
+
+<a class="btn" href="{% url 'add_hostel' %}">+ Add Hostel</a>
+
+{% for hostel in hostels %}
+    <div class="card">
+        <h3>{{ hostel.name }}</h3>
+        <p>Location: {{ hostel.location }}</p>
+
+        <a class="btn" href="{% url 'add_room' hostel.id %}">+ Add Room</a>
+
+        {% for room in hostel.rooms.all %}
+            <div style="margin-left:20px; margin-top:10px;">
+                <b>Room {{ room.room_number }}</b>
+
+                <a class="btn" href="{% url 'add_bed' room.id %}">
+                    + Add Bed
+                </a>
+
+                <ul>
+{% for bed in room.beds.all %}
+    <li>
+        Bed {{ bed.bed_number }}
+
+        {% if bed.is_occupied %}
+            ❌ Occupied
+            <a class="btn" href="{% url 'toggle_bed' bed.id %}">
+                Mark Available
+            </a>
+        {% else %}
+            ✅ Available
+            <a class="btn" href="{% url 'toggle_bed' bed.id %}">
+                Mark Occupied
+            </a>
+        {% endif %}
+    </li>
+{% empty %}
+    <li>No beds added</li>
+{% endfor %}
+</ul>
+
+            </div>
+        {% empty %}
+            <p>No rooms added yet</p>
+        {% endfor %}
+    </div>
+{% empty %}
+    <p>No hostels added yet.</p>
+{% endfor %}
+
+{% endblock %}

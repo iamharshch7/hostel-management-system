@@ -1,0 +1,34 @@
+{% extends "hostelapp/admin_base.html" %}
+{% block content %}
+
+<h2>🛠 Complaint Management</h2>
+
+<table border="1" cellpadding="10" width="100%">
+<tr>
+    <th>Student</th>
+    <th>Category</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for c in complaints %}
+<tr>
+    <td>{{ c.student.username }}</td>
+    <td>{{ c.category }}</td>
+    <td>{{ c.description }}</td>
+    <td>{{ c.status }}</td>
+    <td>
+        <a href="{% url 'update_complaint' c.id %}">Update</a> |
+        <a href="{% url 'delete_complaint' c.id %}"
+            onclick="return confirm('Are you sure you want to delete this complaint?')"
+            style="color:red;">
+            Delete
+        </a>
+
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

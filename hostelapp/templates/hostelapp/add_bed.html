@@ -1,0 +1,14 @@
+{% extends "hostelapp/admin_base.html" %}
+
+{% block content %}
+<h2>Add Bed – Room {{ room.room_number }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Bed Number</label>
+    <input type="text" name="bed_number" required>
+
+    <button type="submit" class="btn">Save</button>
+</form>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "hostelapp/base.html" %}
+
+{% block content %}
+<h2>Students</h2>
+
+<a class="btn" href="{% url 'add_student' %}">+ Add Student</a>
+
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Roll</th>
+        <th>Hostel</th>
+        <th>Room</th>
+        <th>Bed</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.roll_number }}</td>
+        <td>{{ student.bed.room.hostel.name }}</td>
+        <td>{{ student.bed.room.room_number }}</td>
+        <td>{{ student.bed.bed_number }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No students added</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

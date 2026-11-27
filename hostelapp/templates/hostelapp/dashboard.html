@@ -1,0 +1,14 @@
+{% extends "hostelapp/base.html" %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<a class="btn" href="{% url 'add_hostel' %}">+ Add Hostel</a>
+
+<div class="card">Total Hostels<br><b>{{ total_hostels }}</b></div>
+<div class="card">Total Rooms<br><b>{{ total_rooms }}</b></div>
+<div class="card">Total Beds<br><b>{{ total_beds }}</b></div>
+<div class="card">Occupied Beds<br><b>{{ occupied_beds }}</b></div>
+<div class="card">Available Beds<br><b>{{ available_beds }}</b></div>
+
+{% endblock %}

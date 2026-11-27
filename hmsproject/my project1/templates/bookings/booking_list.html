@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<h1>Bookings</h1>
+<p><a class="button" href="/bookings/create/">Create Booking</a></p>
+{% if bookings %}
+<table class="table">
+  <thead><tr><th>Student</th><th>Room</th><th>Check-in</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+    <tr>
+      <td>{{ b.student }}</td>
+      <td>{{ b.room }}</td>
+      <td>{{ b.check_in_date }}</td>
+      <td>{{ b.status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p>No bookings found.</p>
+{% endif %}
+{% endblock %}

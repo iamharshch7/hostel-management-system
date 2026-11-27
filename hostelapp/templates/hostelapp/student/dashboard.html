@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: #1e3c72;
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #1e3c72;
+        }
+
+        .notice {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div>Welcome, {{ student.name }}</div>
+    <a href="{% url 'student_logout' %}">Logout</a>
+</div>
+
+<div class="container">
+
+    <div class="cards">
+        <div class="card">
+            <h3>Room Number</h3>
+            <p>{{ student.room.room_number }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Fee Status</h3>
+            <p>{{ fee.status }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Amount</h3>
+            <p>₹ {{ fee.pending_fee }}</p>
+        </div>
+    </div>
+
+    <div class="notice">
+        <h3>Latest Notices</h3>
+        {% for n in notices %}
+            <p><strong>{{ n.title }}</strong> - {{ n.message }}</p>
+        {% empty %}
+            <p>No notices available</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

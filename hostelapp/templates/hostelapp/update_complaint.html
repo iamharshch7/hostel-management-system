@@ -1,0 +1,30 @@
+{% extends "hostelapp/admin_base.html" %}
+{% block content %}
+
+<h2>Update Complaint</h2>
+
+<form method="post" style="max-width:500px;background:white;padding:25px;border-radius:12px;">
+    {% csrf_token %}
+
+    <label>Status</label>
+    <select name="status" style="width:100%;padding:8px;">
+        <option value="Pending" {% if complaint.status == "Pending" %}selected{% endif %}>Pending</option>
+        <option value="In Progress" {% if complaint.status == "In Progress" %}selected{% endif %}>In Progress</option>
+        <option value="Resolved" {% if complaint.status == "Resolved" %}selected{% endif %}>Resolved</option>
+    </select>
+
+    <br><br>
+
+    <label>Admin Response</label>
+    <textarea name="admin_response" rows="4"
+              style="width:100%;padding:10px;">{{ complaint.admin_response }}</textarea>
+
+    <br><br>
+
+    <button type="submit"
+            style="padding:12px 20px;background:#16a34a;color:white;border:none;border-radius:6px;">
+        Update
+    </button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "hostelapp/admin_base.html" %}
+
+{% block content %}
+<h2>Dashboard Overview</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <h1>{{ total_hostels }}</h1>
+        <p>Total Hostels</p>
+    </div>
+
+    <div class="card">
+        <h1>{{ total_rooms }}</h1>
+        <p>Total Rooms</p>
+    </div>
+
+    <div class="card">
+        <h1>{{ total_beds }}</h1>
+        <p>Total Beds</p>
+    </div>
+
+    <div class="card">
+        <h1>{{ available_beds }}</h1>
+        <p>Available Beds</p>
+    </div>
+
+    <div class="card">
+        <h1>{{ total_occupied_beds }}</h1>
+        <p>Occupied Beds</p>
+    </div>
+
+</div>
+{% endblock %}

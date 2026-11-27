@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hostel Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+        header {
+            background: #1e293b;
+            color: white;
+            padding: 15px 30px;
+        }
+        nav a {
+            color: white;
+            margin-right: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            padding: 30px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            display: inline-block;
+            width: 220px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        ul {
+    padding-left: 20px;
+}
+li {
+    margin: 4px 0;
+}
+
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'hostel_list' %}">Hostels</a>
+    <a href="{% url 'students' %}">Students</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</nav>
+
+</header>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

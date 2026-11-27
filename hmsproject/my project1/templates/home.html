@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Home - HostelMS{% endblock %}
+{% block content %}
+<h1>Welcome to Hostel Management System</h1>
+<p>Use the navigation to view hostels, students, bookings and payments, or login to the admin panel.</p>
+<div style="display:flex;gap:1rem;margin-top:1rem;">
+  <a class="button" href="/hostel/list/">View Hostels</a>
+  <a class="button" href="/students/list/">View Students</a>
+  <a class="button" href="/bookings/list/">View Bookings</a>
+  <a class="button" href="/payments/list/">View Payments</a>
+</div>
+{% endblock %}

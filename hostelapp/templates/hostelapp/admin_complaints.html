@@ -1,0 +1,37 @@
+{% extends "hostelapp/admin_base.html" %}
+{% block content %}
+
+<h2 style="color: rgb(62, 38, 2); background-color: antiquewhite;">🛠 Complaint Management</h2>
+<br>
+<table border="2" cellpadding="20" width="100%" style="border-collapse: collapse; border-color: rgb(4, 80, 55);">
+    <tr style="color: blanchedalmond; background-color: rgb(4, 80, 55);">
+        <th>Student</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for c in complaints %}
+    <tr>
+        <td>{{ c.student.user.username }}</td>
+        <td>{{ c.category }}</td>
+        <td>{{ c.description }}</td>
+        <td>{{ c.status }}</td>
+        <td>
+            <a href="{% url 'update_complaint' c.id %}">Update</a> |
+            <a href="{% url 'delete_complaint' c.id %}"
+               onclick="return confirm('Are you sure?')"
+               style="color:red;">
+               Delete
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No complaints found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

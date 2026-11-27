@@ -1,0 +1,62 @@
+{% extends "hostelapp/admin_base.html" %}
+
+{% block content %}
+
+<h2>Pay Remaining Fee</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Student: {{ fee.student.name }}</label><br>
+    <label>Month: {{ fee.month }}</label><br>
+    <label>Total Fee: ₹{{ fee.total_fee }}</label><br>
+    <label>Already Paid: ₹{{ fee.amount }}</label><br>
+    <label>Pending Amount: ₹{{ fee.pending_fee }}</label><br>
+
+    <label>Pay Now:</label>
+    <input type="number" name="pay_amount" max="{{ fee.pending_fee }}" required>
+
+    <button type="submit">💰 Pay</button>
+</form>
+
+{% endblock %}
+<style>     
+button {
+    background: #2563eb;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover {
+    background: #1d4ed8;
+}
+input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+input[type="number"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37,99,235,0.5);
+}
+.form-wrapper {
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+label {
+    font-weight: 600;
+    display: block;
+    margin-top: 12px;
+}
+
+</style>

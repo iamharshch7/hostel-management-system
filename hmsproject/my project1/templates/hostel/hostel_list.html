@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Hostels{% endblock %}
+{% block content %}
+<h1>Hostels</h1>
+{% if hostels %}
+<table class="table">
+  <thead><tr><th>Name</th><th>City</th><th>Warden</th><th>Rooms</th></tr></thead>
+  <tbody>
+  {% for hostel in hostels %}
+    <tr>
+      <td><a href="{{ hostel.get_absolute_url|default:'/hostel/' }}">{{ hostel.name }}</a></td>
+      <td>{{ hostel.city }}</td>
+      <td>{{ hostel.warden_name }}</td>
+      <td>{{ hostel.total_rooms }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p>No hostels available yet.</p>
+{% endif %}
+{% endblock %}

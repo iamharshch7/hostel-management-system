@@ -1,0 +1,105 @@
+{% extends "hostelapp/admin_base.html" %}
+
+{% block content %}
+<style>
+.form-box {
+    max-width: 500px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.form-box label {
+    font-weight: 600;
+    display: block;
+    margin-top: 15px;
+    color: #374151;
+}
+
+.form-box select,
+.form-box input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+.form-box input:focus,
+.form-box select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 10px 18px;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.btn-cancel {
+    background: #6b7280;
+    margin-left: 10px;
+}
+
+.btn-cancel:hover {
+    background: #4b5563;
+}
+</style>
+
+<div class="form-box">
+    <h2>✏ Edit Room</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- HOSTEL -->
+        <label>Select Hostel</label>
+        <select name="hostel" required>
+            {% for hostel in hostels %}
+                <option value="{{ hostel.id }}"
+                    {% if hostel.id == room.hostel.id %}selected{% endif %}>
+                    {{ hostel.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <!-- ROOM NUMBER -->
+        <label>Room Number</label>
+        <input type="text"
+               name="room_number"
+               value="{{ room.room_number }}"
+               required>
+
+        <!-- BED COUNT -->
+        <label>Number of Beds</label>
+        <input type="number"
+               name="bed_count"
+               value="{{ bed_count }}"
+               min="1"
+               required>
+
+        <!-- BUTTONS -->
+        <button type="submit" class="btn">Update Room</button>
+        <a href="{% url 'room_management' %}" class="btn btn-cancel">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

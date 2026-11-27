@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Record Payment{% endblock %}
+{% block content %}
+<h1>Record Payment</h1>
+<form method="post">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="form-row">
+      <label>{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}<div style="color:#c0392b">{{ error }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  <button class="button" type="submit">Save Payment</button>
+</form>
+{% endblock %}

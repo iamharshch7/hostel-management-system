@@ -1,0 +1,16 @@
+{% extends "hostelapp/base.html" %}
+
+{% block content %}
+<h2>Add Hostel</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <p>
+        <input type="text" name="name" placeholder="Hostel Name" required>
+    </p>
+    <p>
+        <input type="text" name="location" placeholder="Location" required>
+    </p>
+    <button class="btn" type="submit">Save Hostel</button>
+</form>
+{% endblock %}
